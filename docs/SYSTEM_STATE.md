@@ -11,8 +11,9 @@ What actually exists. Keep it current with every change.
   `evenly`. `evenly.blackchapel.vip` is production and still shows the first build (made from a feature branch, as
   `main` has no website yet). `evenly-dev.blackchapel.vip` follows `develop`, behind Vercel's login.
   No `assetlinks.json` yet.
-- **Forwarding:** `gateway/` holds the rules for `api.evenly-dev.blackchapel.vip` and `api.evenly.blackchapel.vip`. The app
-  is **not pointed at them yet**; production waits for `main`.
+- **Forwarding:** `gateway/` holds the rules for `api.evenly-dev.blackchapel.vip` and `api.evenly.blackchapel.vip`. The develop
+  rules are deployed and answer on the Vercel address; DNS records are still to be added. The app is **not pointed at
+  them yet**; production waits for `main`.
 - **GitHub:** environments `develop` and `production` exist; `deploy-backend.yml` and `build-apk.yml` have run on develop.
 - **Google Cloud and Firebase:** projects `evenly-dev-84f6f8` and `evenly-prod-84f6f8`, with Android apps registered.
   Dev has a consent screen and three sign-in clients, added to `evenly-dev` in Supabase. Prod has neither.
