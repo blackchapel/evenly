@@ -9,7 +9,7 @@
 - [ ] Owner: add the secrets listed in `releasing.md`
 
 ## Supabase
-- [x] Claude: create `evenly-dev` and `evenly-prod` in Mumbai (ap-south-1)
+- [ ] Claude: create `evenly-dev` and `evenly-prod` in Mumbai (ap-south-1)
 - [ ] Claude: migrations, Vault, `pg_cron`, `pg_net`
 - [ ] Owner: turn on Google sign-in and enter server secrets in each project
 - [ ] Owner: on `evenly-dev` only, enable the Before User Created hook that checks the allowlist
