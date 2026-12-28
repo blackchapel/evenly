@@ -3,6 +3,8 @@
 Open limits and risks. Update as part of the change that touches them.
 
 ## Untested
+- Google sign-in against the real develop project, including the refusal of an address that is not on the list. Tests
+  use a stand-in server.
 - The privacy policy describes the design, not a working app. Check it against the app before release.
 - Invite links do not open the app until `assetlinks.json` exists.
 - `deploy-backend.yml`, `build-apk.yml` and `release.yml` have never run.
@@ -17,7 +19,8 @@ Open limits and risks. Update as part of the change that touches them.
 
 ## Limits
 - The access rules cover reading. Writes arrive as SQL functions with each feature, so the app cannot add data yet.
-- Android libraries and target version (35) are behind current releases; update before the first production release.
+- Some Android libraries and the target version (35) are behind current releases; update before the first production release.
+- The welcome tour from the mockup is not built.
 - The develop website needs a Vercel login, so invite links cannot open the test app until that address is public.
 - Only Gmail at first. Mail services without a free API cannot be read.
 - Samples still needed: refund, money received, declined payment, ATM withdrawal, card bill reminders.

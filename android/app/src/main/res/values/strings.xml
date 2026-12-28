@@ -9,4 +9,18 @@
     <string name="empty_shared">No households or groups yet.</string>
     <string name="empty_insights">Graphs and budgets will show here.</string>
     <string name="empty_bills">No bills yet.</string>
+    <string name="sign_in_title">Your money, and what\'s really yours.</string>
+    <string name="sign_in_body">Bank emails become expenses. Split them with your home or your friends.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="preview_label">This month, your spending</string>
+    <string name="preview_amount">₹24,860</string>
+    <string name="preview_legend">Yours in colour. What others owe you in white.</string>
+    <string name="error_no_account">Add a Google account to this phone, then try again.</string>
+    <string name="error_not_allowed">This address isn\'t on the list for the test version.</string>
+    <string name="error_offline">No connection. Check your internet and try again.</string>
+    <string name="error_not_configured">Sign-in isn\'t set up in this build.</string>
+    <string name="error_unknown">Sign-in didn\'t work. Please try again.</string>
+    <string name="account_title">Your account</string>
+    <string name="sign_out">Sign out</string>
+    <string name="back">Back</string>
 </resources>
