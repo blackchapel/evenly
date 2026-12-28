@@ -1,0 +1,8 @@
+# Changelog
+
+Hand-written, in plain words for people using the app. Groups: Added, Changed, Fixed, Project.
+
+## Unreleased
+
+### Project
+- Repository set up with documentation and build, test and release workflows.

@@ -1,0 +1,77 @@
+name: Android test build
+
+# Run by hand. Builds a signed APK from any branch against the develop backend.
+# Never publishes a release.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to build
+        required: true
+        default: develop
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: develop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          fetch-depth: 0 # the version code is the commit count
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+        with: { packages: platform-tools }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compute version
+        id: version
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          base=$(grep '^VERSION_NAME=' android/version.properties | cut -d= -f2 | tr -d '[:space:]')
+          safe=$(printf '%s' "$BRANCH" | tr -c 'A-Za-z0-9._-' '-')
+          {
+            echo "name=${base}-${safe}.$(git rev-parse --short HEAD)"
+            echo "code=$(git rev-list --count HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Test and build
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          APP_ID_SUFFIX: .dev
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: .github/scripts/build-release-apk.sh
+      - name: Upload APK
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: evenly-test-${{ steps.version.outputs.name }}
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+      - name: Notify
+        if: always()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          STATUS: ${{ job.status }}
+          VERSION: ${{ steps.version.outputs.name }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          url=""
+          if [ -n "$ARTIFACT_ID" ]; then
+            url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts/$ARTIFACT_ID"
+          fi
+          if [ -x .github/scripts/notify-discord.sh ]; then
+            .github/scripts/notify-discord.sh "Evenly test build: $STATUS" "${VERSION:-unknown version}" "$url"
+          fi

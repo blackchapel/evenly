@@ -1,0 +1,25 @@
+# This repository is public. Never commit secrets or real financial data.
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*service-account*.json
+*.eml
+*.mbox
+*.dump
+*.sql.gz
+*.age
+
+.DS_Store
+node_modules/
+dist/
+build/
+.gradle/
+.idea/
+local.properties
+*.apk
+supabase/.temp/
+supabase/.branches/

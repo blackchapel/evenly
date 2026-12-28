@@ -1,0 +1,15 @@
+# Groups GitHub's generated "What's Changed" list by pull request label.
+changelog:
+  exclude:
+    labels: [ignore-for-release]
+  categories:
+    - title: Features
+      labels: [feature, enhancement]
+    - title: Fixes
+      labels: [fix, bug]
+    - title: Documentation
+      labels: [documentation, docs]
+    - title: Maintenance
+      labels: [chore, maintenance, dependencies, ci]
+    - title: Other changes
+      labels: ["*"]

@@ -1,0 +1,50 @@
+name: Deploy backend
+
+# Run by hand from the Actions tab. Applies the migrations and deploys the Edge Functions.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which Supabase project
+        type: choice
+        options: [develop, production]
+        default: develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-backend-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target == 'production' && 'main' || 'develop' }}
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Check there is something to deploy
+        run: |
+          if [ ! -f supabase/config.toml ]; then
+            echo "::error::supabase/config.toml does not exist on this branch yet."
+            exit 1
+          fi
+      - name: Link the project
+        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - name: Apply migrations
+        run: supabase db push
+      - name: Deploy functions
+        run: |
+          if [ -n "$(git ls-files 'supabase/functions/*/index.ts')" ]; then
+            supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"
+          else
+            echo "No functions yet."
+          fi

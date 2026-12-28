@@ -1,0 +1,85 @@
+name: Android production release
+
+# Run by hand, from main only. Builds the signed APK, tags v<major>.<minor>.<patch>
+# and publishes a GitHub Release with the CHANGELOG notes.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    steps:
+      - name: Only release from main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Production releases are cut from main only (this run is on $GITHUB_REF)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # commit count and existing tags
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+        with: { packages: platform-tools }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compute version
+        id: version
+        run: |
+          base=$(grep '^VERSION_NAME=' android/version.properties | cut -d= -f2 | tr -d '[:space:]')
+          last=$(git tag --list "v${base}.*" | sed -E "s/^v${base}\.([0-9]+)$/\1/" | sort -n | tail -1)
+          if [ -z "$last" ]; then patch=0; else patch=$((last + 1)); fi
+          {
+            echo "name=${base}.${patch}"
+            echo "code=$(git rev-list --count HEAD)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Check the release notes exist
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: .github/scripts/release-notes.sh "$VERSION_NAME" "$RUNNER_TEMP/notes.md"
+      - name: Test and build
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: .github/scripts/build-release-apk.sh
+      - name: Name the APK
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: cp android/app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/evenly-v$VERSION_NAME.apk"
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          body_path: ${{ runner.temp }}/notes.md
+          generate_release_notes: true
+          files: ${{ runner.temp }}/evenly-v${{ steps.version.outputs.name }}.apk
+      - name: Notify
+        if: always()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          STATUS: ${{ job.status }}
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          if [ -x .github/scripts/notify-discord.sh ]; then
+            .github/scripts/notify-discord.sh "Evenly release: $STATUS" "v${VERSION:-?}" \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
+          fi
