@@ -14,16 +14,18 @@
 - [x] Claude: tables, access rules, reference data and the allowlist hook, as migrations
 - [ ] Owner: add the Supabase secrets to the `develop` environment, then run **Deploy backend** for `develop`
 - [ ] Claude: Vault, `pg_cron`, `pg_net` (with mail capture)
-- [ ] Owner: turn on Google sign-in and enter server secrets in each project
+- [ ] Owner: turn on Google sign-in and enter server secrets in each project (dev: sign-in added; prod: not yet)
 - [ ] Owner: on `evenly-dev` only, after the deploy, add your addresses to the `signup_allowlist` table (Table Editor),
   then Authentication → Hooks → Before User Created → Postgres function `public.hook_allowlist_signup`. With an empty
   list nobody can sign up. Never commit the addresses
 
 ## Google Cloud (projects `evenly-dev-84f6f8`, `evenly-prod-84f6f8`)
 - [x] Claude: create the projects and enable the Gmail and messaging APIs
-- [ ] Owner: consent screen External and "In production", scope `gmail.readonly`
-- [ ] Owner: Web OAuth client with the Supabase redirect addresses
-- [ ] Owner: Android OAuth clients with package name and signing fingerprint (test builds add `.dev`)
+- [ ] Owner: consent screen External and "In production" (dev created; prod not yet). Add the `gmail.readonly`
+  scope with mail capture
+- [ ] Owner: Web OAuth client with the Supabase redirect addresses (dev done; prod not yet)
+- [ ] Owner: Android OAuth clients with package name and signing fingerprint (dev done: debug and release keys; prod
+  not yet)
 
 ## Firebase (added to the same projects)
 - [x] Claude: add Firebase (Spark plan, no Analytics), register the Android apps with signing fingerprints, save
