@@ -30,11 +30,11 @@ jobs:
         with:
           ref: ${{ inputs.target == 'production' && 'main' || 'develop' }}
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with: { version: 3.8.0 }
       - name: Check there is something to deploy
         run: |
-          if [ ! -f supabase/config.toml ]; then
-            echo "::error::supabase/config.toml does not exist on this branch yet."
+          if [ ! -f supabase/config.jsonc ]; then
+            echo "::error::supabase/config.jsonc does not exist on this branch yet."
             exit 1
           fi
       - name: Link the project

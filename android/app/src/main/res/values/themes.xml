@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Evenly" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F6FAFE</item>
+    </style>
+</resources>

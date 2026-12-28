@@ -11,26 +11,36 @@
 
 ## Supabase
 - [x] Owner: create `evenly-dev` and `evenly-prod`
-- [ ] Claude: migrations, Vault, `pg_cron`, `pg_net`
-- [ ] Owner: turn on Google sign-in and enter server secrets in each project
-- [ ] Owner: on `evenly-dev` only, enable the Before User Created hook that checks the allowlist
+- [x] Claude: tables, access rules, reference data and the allowlist hook, as migrations
+- [ ] Owner: add the Supabase secrets to the `develop` environment, then run **Deploy backend** for `develop`
+- [ ] Claude: Vault, `pg_cron`, `pg_net` (with mail capture)
+- [ ] Owner: turn on Google sign-in and enter server secrets in each project (dev: sign-in added; prod: not yet)
+- [ ] Owner: on `evenly-dev` only, after the deploy, add your addresses to the `signup_allowlist` table (Table Editor),
+  then Authentication → Hooks → Before User Created → Postgres function `public.hook_allowlist_signup`. With an empty
+  list nobody can sign up. Never commit the addresses
 
-## Google Cloud (projects `evenly-dev`, `evenly-prod`)
-- [ ] Owner: create the projects and enable the Gmail API
-- [ ] Owner: consent screen External and "In production", scope `gmail.readonly`
-- [ ] Owner: Web OAuth client with the Supabase redirect addresses
-- [ ] Owner: Android OAuth clients with package name and signing fingerprint (test builds add `.dev`)
+## Google Cloud (projects `evenly-dev-84f6f8`, `evenly-prod-84f6f8`)
+- [x] Claude: create the projects and enable the Gmail and messaging APIs
+- [ ] Owner: consent screen External and "In production" (dev created; prod not yet). Add the `gmail.readonly`
+  scope with mail capture
+- [ ] Owner: Web OAuth client with the Supabase redirect addresses (dev done; prod not yet)
+- [ ] Owner: Android OAuth clients with package name and signing fingerprint (dev done: debug and release keys; prod
+  not yet)
 
 ## Firebase (added to the same projects)
-- [ ] Owner: Spark plan, Analytics off; register the Android app; download `google-services.json`
-- [ ] Owner: put a service account key into the Supabase server secrets
+- [x] Claude: add Firebase (Spark plan, no Analytics), register the Android apps with signing fingerprints, save
+  `google-services.json`
+- [x] Claude: `push-sender` service account (send messages only) and its key, in each project
+- [ ] Owner: put the service account key into the Supabase server secrets (needed with notifications)
+
+Signing key, `google-services.json` and service account keys are in `~/evenly-keys/` on the owner's computer, never in git.
 
 ## Vercel and domain
-- [x] Claude: Vercel project `evenly`, root `web/`, production branch `main`, domain `evenly.blackchapel.vip`
-- [ ] Owner: add the DNS record for `evenly` where `blackchapel.vip` is managed (Vercel shows the value under the project's Domains)
+- [x] Claude: Vercel project `evenly`, root `web/`, production branch `main`, domains `evenly.blackchapel.vip` and `evenly-dev.blackchapel.vip` (`develop`)
+- [x] Owner: add the DNS records for `evenly` and `evenly-dev`
 - [x] Claude: home, privacy and invite pages
 - [ ] Claude: `/.well-known/assetlinks.json`, once the signing key exists
 
 ## Computer and phone
-- [ ] Claude: check the local tools
+- [x] Claude: check the local tools
 - [ ] Owner: keep wireless debugging on for testing

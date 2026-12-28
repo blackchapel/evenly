@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Evenly" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101417</item>
+    </style>
+</resources>

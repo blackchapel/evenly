@@ -7,3 +7,5 @@ Hand-written, in plain words for people using the app. Groups: Added, Changed, F
 ### Project
 - Repository set up with documentation and build, test and release workflows.
 - Website with home, privacy policy and invite pages at evenly.blackchapel.vip.
+- First app shell: five tabs, light and dark themes and the icon.
+- Database tables and access rules.
