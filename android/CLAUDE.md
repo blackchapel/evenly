@@ -12,3 +12,6 @@ Repository rules are in the root `CLAUDE.md`.
 - The build accepts `-PappVersionName`, `-PappVersionCode` and `-PappIdSuffix`, and reads
   `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GOOGLE_WEB_CLIENT_ID`, `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`,
   `KEY_ALIAS`, `KEY_PASSWORD` from the environment (the workflows depend on this).
+- On a developer's computer the three server settings (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
+  `GOOGLE_WEB_CLIENT_ID`) can instead go in `android/local.properties`, which git ignores. All three are public values.
+  Without them the app shows the sign-in screen and says sign-in isn't set up.

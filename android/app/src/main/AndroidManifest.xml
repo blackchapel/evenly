@@ -5,6 +5,7 @@
 
     <!-- Financial data stays out of Android backup. -->
     <application
+        android:name=".EvenlyApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"

@@ -4,6 +4,9 @@ Hand-written, in plain words for people using the app. Groups: Added, Changed, F
 
 ## Unreleased
 
+### Added
+- Sign in with your Google account, and sign out from the account screen.
+
 ### Project
 - Repository set up with documentation and build, test and release workflows.
 - Website with home, privacy policy and invite pages at evenly.blackchapel.vip.
