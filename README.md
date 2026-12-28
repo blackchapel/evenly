@@ -12,6 +12,7 @@ turns them into expenses, and splits them with households and groups.
 | `android/` | The app (Kotlin, Jetpack Compose) |
 | `supabase/` | Database migrations, Edge Functions, tests |
 | `web/` | Home, privacy policy, invite links |
+| `gateway/` | Forwards the app's requests to Supabase through our domain |
 | `shared/` | Test cases used by the app and the server |
 | `docs/` | Plan, design, security, setup, releasing |
 

@@ -11,6 +11,7 @@ Financial data is private by default. Others see it only when it is in a househo
 | Sender trust | Only mail with a DMARC pass from a known sender domain is parsed |
 | Logs | No amounts, merchant names, email text or tokens |
 | Phone | Session tokens encrypted with a Keystore key; cache wiped on sign-out; excluded from Android backup |
+| Forwarding | Only `auth`, `rest` and `functions` are passed to Supabase, over HTTPS, never cached. Access rules still decide what anyone can read |
 | Invites | Long random codes, 7-day expiry, limited attempts |
 | Deletion | Disconnecting a mailbox revokes its token; deleting an account removes personal data |
 | Public repository | No secrets or real data in git; CI rejects key and email files; backups never go to GitHub |

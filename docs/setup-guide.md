@@ -37,6 +37,10 @@ Signing key, `google-services.json` and service account keys are in `~/evenly-ke
 
 ## Vercel and domain
 - [x] Claude: Vercel project `evenly`, root `web/`, production branch `main`, domains `evenly.blackchapel.vip` and `evenly-dev.blackchapel.vip` (`develop`)
+- [ ] Claude: Vercel projects `evenly-api-dev` and `evenly-api`, root `gateway/`, each with `SUPABASE_PROJECT_REF`
+- [ ] Owner: DNS records for `api.evenly-dev` and `api.evenly`
+- [ ] Owner: in `evenly-api-dev`, set the production branch to `develop`
+- [ ] Owner: set the `SUPABASE_URL` GitHub secret to the forwarding address (develop now, production at release)
 - [x] Owner: add the DNS records for `evenly` and `evenly-dev`
 - [x] Claude: home, privacy and invite pages
 - [ ] Claude: `/.well-known/assetlinks.json`, once the signing key exists
