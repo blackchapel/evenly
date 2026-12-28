@@ -40,7 +40,8 @@ jobs:
       - name: Link the project
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
       - name: Apply migrations
-        run: supabase db push
+        # The CLI targets a local database unless told otherwise.
+        run: supabase db push --remote --yes
       - name: Deploy functions
         run: |
           if [ -n "$(git ls-files 'supabase/functions/*/index.ts')" ]; then
