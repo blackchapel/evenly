@@ -11,9 +11,13 @@
 
 ## Supabase
 - [x] Owner: create `evenly-dev` and `evenly-prod`
-- [ ] Claude: migrations, Vault, `pg_cron`, `pg_net`
+- [x] Claude: tables, access rules, reference data and the allowlist hook, as migrations
+- [ ] Owner: add the Supabase secrets to the `develop` environment, then run **Deploy backend** for `develop`
+- [ ] Claude: Vault, `pg_cron`, `pg_net` (with mail capture)
 - [ ] Owner: turn on Google sign-in and enter server secrets in each project
-- [ ] Owner: on `evenly-dev` only, enable the Before User Created hook that checks the allowlist
+- [ ] Owner: on `evenly-dev` only, after the deploy, add your addresses to the `signup_allowlist` table (Table Editor),
+  then Authentication → Hooks → Before User Created → Postgres function `public.hook_allowlist_signup`. With an empty
+  list nobody can sign up. Never commit the addresses
 
 ## Google Cloud (projects `evenly-dev`, `evenly-prod`)
 - [ ] Owner: create the projects and enable the Gmail API
@@ -26,11 +30,11 @@
 - [ ] Owner: put a service account key into the Supabase server secrets
 
 ## Vercel and domain
-- [x] Claude: Vercel project `evenly`, root `web/`, production branch `main`, domain `evenly.blackchapel.vip`
-- [ ] Owner: add the DNS record for `evenly` where `blackchapel.vip` is managed (Vercel shows the value under the project's Domains)
+- [x] Claude: Vercel project `evenly`, root `web/`, production branch `main`, domains `evenly.blackchapel.vip` and `evenly-dev.blackchapel.vip` (`develop`)
+- [x] Owner: add the DNS records for `evenly` and `evenly-dev`
 - [x] Claude: home, privacy and invite pages
 - [ ] Claude: `/.well-known/assetlinks.json`, once the signing key exists
 
 ## Computer and phone
-- [ ] Claude: check the local tools
+- [x] Claude: check the local tools
 - [ ] Owner: keep wireless debugging on for testing

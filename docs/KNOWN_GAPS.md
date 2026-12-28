@@ -5,7 +5,8 @@ Open limits and risks. Update as part of the change that touches them.
 ## Untested
 - The privacy policy describes the design, not a working app. Check it against the app before release.
 - Invite links do not open the app until `assetlinks.json` exists.
-- Only the repository checks in CI have run. `deploy-backend.yml`, `build-apk.yml` and `release.yml` have never run.
+- `deploy-backend.yml`, `build-apk.yml` and `release.yml` have never run.
+- The app has only been run on an emulator, not on a phone.
 
 ## Open decisions
 - A private contact address for the privacy policy (it points to public GitHub issues for now).
@@ -15,6 +16,9 @@ Open limits and risks. Update as part of the change that touches them.
 - Whether the name Evenly is free to use.
 
 ## Limits
+- The access rules cover reading. Writes arrive as SQL functions with each feature, so the app cannot add data yet.
+- Android libraries and target version (35) are behind current releases; update before the first production release.
+- The develop website needs a Vercel login, so invite links cannot open the test app until that address is public.
 - Only Gmail at first. Mail services without a free API cannot be read.
 - Samples still needed: refund, money received, declined payment, ATM withdrawal, card bill reminders.
 - Gmail's read scope is restricted: at most 100 users until Google verification.

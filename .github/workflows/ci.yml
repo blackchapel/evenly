@@ -38,7 +38,7 @@ jobs:
           has() { if [ -n "$(git ls-files "$1")" ]; then echo true; else echo false; fi; }
           {
             echo "android=$(has 'android/gradlew')"
-            echo "backend=$(has 'supabase/config.toml')"
+            echo "backend=$(has 'supabase/config.jsonc')"
             echo "web=$(has 'web/package.json')"
           } >> "$GITHUB_OUTPUT"
 
@@ -67,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with: { version: 3.8.0 }
       - uses: denoland/setup-deno@v2
         with: { deno-version: v2.x }
       - name: Start a local database with all migrations
