@@ -16,6 +16,7 @@ google-services.json
 .DS_Store
 node_modules/
 dist/
+dist-ssr/
 build/
 .gradle/
 .idea/

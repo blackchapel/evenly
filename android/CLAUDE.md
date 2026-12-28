@@ -3,6 +3,7 @@
 Repository rules are in the root `CLAUDE.md`.
 
 - Kotlin and Jetpack Compose only. Gradle project lives in `android/`, app module `app`.
+- Package name `vip.blackchapel.evenly`; test builds add `.dev`.
 - Packages: `ui`, `domain`, `data`. UI → use cases → repositories → data sources; no layer is skipped.
 - Screens read only from Room. ViewModels expose `StateFlow`. Hilt does the wiring.
 - Money is whole minor units plus a currency code; never floating point.

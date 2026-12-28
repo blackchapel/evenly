@@ -3,10 +3,12 @@
 Open limits and risks. Update as part of the change that touches them.
 
 ## Untested
+- The privacy policy describes the design, not a working app. Check it against the app before release.
+- Invite links do not open the app until `assetlinks.json` exists.
 - Only the repository checks in CI have run. `deploy-backend.yml`, `build-apk.yml` and `release.yml` have never run.
 
 ## Open decisions
-- Domain name, which also sets the app's package name. Needed before the empty app.
+- A private contact address for the privacy policy (it points to public GitHub issues for now).
 - A free exchange rate source; until then rates are entered by hand.
 - One person may belong to several households (assumed yes).
 - First email import covers 90 days (assumed).
