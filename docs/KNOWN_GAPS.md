@@ -4,7 +4,6 @@ Open limits and risks. Update as part of the change that touches them.
 
 ## Untested
 - That an address not on the develop list is refused, on the real project. Tests use a stand-in server.
-- Sign-in through the forwarding address.
 - The privacy policy describes the design, not a working app. Check it against the app before release.
 - Invite links do not open the app until `assetlinks.json` exists.
 - `release.yml` has never run.
