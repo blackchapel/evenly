@@ -47,6 +47,8 @@ export type ParsedMessage =
   | ({ type: "spend_notice"; merchant: Merchant } & Payment)
   /** Money moved to another account. It may or may not be the person's own. */
   | ({ type: "transfer"; toEnding: string } & Payment)
+  /** Money returned to the account, such as a reversed payment. */
+  | ({ type: "refund"; merchant: Merchant } & Payment)
   /** A card bill that was paid. Recorded, but never counted as spending. */
   | ({ type: "bill_payment" } & Payment)
   /** A bill that is due. */

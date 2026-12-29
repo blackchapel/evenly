@@ -58,6 +58,14 @@ export const fixtures = {
         "BLUEBIRDCAFEPVTLTD on 11/03/26. Trxn. not done by you?",
     ),
   },
+  sbiCardReversal: {
+    from: "onlinesbicard@sbicard.com",
+    html: page(
+      "This is to inform you that,</p>Rs.75.00 has been credited to your credit card ending with " +
+        "4321 as reversal of UPI trxn. dated 13-03-26 at CORNER MART (UPI Ref No. 100000000003) " +
+        "- SBI Card . If you have not authorized this transaction please contact us.",
+    ),
+  },
   amexSpend: {
     from: "donotreply@communication.americanexpress.co.in",
     html: page(

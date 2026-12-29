@@ -113,6 +113,17 @@ Deno.test("SBI Card spend matches the same shop written without spaces", () => {
   });
 });
 
+Deno.test("SBI Card reversal is a refund, not a spend", () => {
+  assertEquals(parsed("sbiCardReversal"), {
+    type: "refund",
+    money: inr(7500),
+    when: { on: "2026-03-13", at: null },
+    account: card("sbi_card", "credit", "4321"),
+    merchant: shop("CORNER MART", "cornermart"),
+    reference: "100000000003",
+  });
+});
+
 Deno.test("American Express spend from labelled fields", () => {
   assertEquals(parsed("amexSpend"), {
     type: "spend",

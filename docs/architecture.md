@@ -46,7 +46,7 @@ interface EmailProvider {
 
 interface TransactionParser {
   canParse(message: EmailMessage): boolean;
-  parse(message: EmailMessage): ParsedMessage | null; // spend, spend notice, transfer, bill or bill payment
+  parse(message: EmailMessage): ParsedMessage | null; // spend, spend notice, refund, transfer, bill or bill payment
 }
 
 interface Categoriser {

@@ -24,5 +24,21 @@ export const sbiCard: BankReader = {
         reference: null,
       }),
     ),
+    // A payment returned to the card. The date is that of the original payment.
+    template(
+      new RegExp(
+        `${amountPattern("amount")} has been credited to your credit card ending with ` +
+          `(?<ending>\\d{4}) as reversal of (?:\\w+ )?trxn\\. dated (?<date>${DATE}) at ` +
+          `(?<merchant>.+?)(?: \\([^)]*Ref No\\.? ?(?<reference>\\w+)\\))? - SBI Card`,
+      ),
+      (f) => ({
+        type: "refund",
+        money: parseMoney(f.amountCurrency, f.amount),
+        when: parseWhen(f.date, undefined, timeZone),
+        account: { institution: "sbi_card", kind: "card", cardType: "credit", ending: f.ending },
+        merchant: cleanMerchant(f.merchant),
+        reference: f.reference ?? null,
+      }),
+    ),
   ],
 };
