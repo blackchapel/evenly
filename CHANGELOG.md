@@ -15,3 +15,4 @@ Hand-written, in plain words for people using the app. Groups: Added, Changed, F
 - Website with home, privacy policy and invite pages at evenly.blackchapel.vip.
 - First app shell: five tabs, light and dark themes and the icon.
 - Database tables and access rules.
+- Readers for HDFC Bank, SBI Card, American Express and BillDesk emails, not yet connected to a mailbox.

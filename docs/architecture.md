@@ -46,7 +46,7 @@ interface EmailProvider {
 
 interface TransactionParser {
   canParse(message: EmailMessage): boolean;
-  parse(message: EmailMessage): ParsedMessage | null; // spend, bill or bill payment
+  parse(message: EmailMessage): ParsedMessage | null; // spend, spend notice, refund, transfer, bill or bill payment
 }
 
 interface Categoriser {
@@ -140,7 +140,7 @@ First import: last 90 days by default, resumed across runs.
 
 Expired cursor: Gmail returns 404; search recent mail again and rely on duplicate checks (sync guide).
 
-Parsers: a registry picks the parser by institution. Each has fixtures from real emails with account numbers and balances blanked.
+Parsers: a registry picks the reader by the sender, then the first template that matches. Test emails are invented copies of each bank's wording, because the repository is public.
 
 Currency: the parser reads the currency from the email. If the bank also states the billed amount, both are kept.
 

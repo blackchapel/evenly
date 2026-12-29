@@ -6,7 +6,8 @@ What actually exists. Keep it current with every change.
 - **Android app:** Google sign-in (Credential Manager and Supabase Auth, session encrypted with a Keystore key), an
   account screen with sign out, and five tabs with placeholder screens. Sign-in works against `evenly-dev` on an emulator. No data yet.
 - **Backend:** migrations for the tables, access rules, built-in currencies and categories, and the develop sign-up
-  allowlist, with pgTAP tests. Applied to `evenly-dev`, not to `evenly-prod`. No Edge Functions.
+  allowlist, with pgTAP tests. Applied to `evenly-dev`, not to `evenly-prod`. `functions/_shared/mail/` reads HDFC Bank,
+  SBI Card, American Express and BillDesk emails; nothing connects it to a mailbox yet, and no Edge Function is deployed.
 - **Website:** `web/` holds home, privacy and invite pages (React, Vite, prerendered), deployed by the Vercel project
   `evenly`. `evenly.blackchapel.vip` is production and still shows the first build (made from a feature branch, as
   `main` has no website yet). `evenly-dev.blackchapel.vip` follows `develop`, behind Vercel's login.
