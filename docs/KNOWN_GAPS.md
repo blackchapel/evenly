@@ -9,6 +9,8 @@ Open limits and risks. Update as part of the change that touches them.
 - Invite links do not open the app until `assetlinks.json` exists.
 - `release.yml` has never run.
 - The app has only been run on an emulator, not on a phone.
+- The email readers pass on made-up copies and on ten real samples checked outside the repository. They have not run
+  on mail fetched through Gmail.
 
 ## Open decisions
 - A private contact address for the privacy policy (it points to public GitHub issues for now).
@@ -27,6 +29,7 @@ Open limits and risks. Update as part of the change that touches them.
 - The develop website needs a Vercel login, so invite links cannot open the test app until that address is public.
 - Only Gmail at first. Mail services without a free API cannot be read.
 - Samples still needed: refund, money received, declined payment, ATM withdrawal, card bill reminders.
+- Any other mail from a bank's alert address, such as an offer, has no reader and would reach the review list.
 - Gmail's read scope is restricted: at most 100 users until Google verification.
 - Supabase free projects pause after a week of inactivity and have no backups.
 
