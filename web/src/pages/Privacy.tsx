@@ -15,7 +15,9 @@ export function Privacy() {
       <h2>What is stored</h2>
       <p>The amount, currency, date, merchant, category and account ending of each transaction, the ID of the email it
         came from, and the access token for your mailbox, kept encrypted. Email text is read, used and discarded; it is
-        not stored. Data is kept with Supabase in Mumbai, India, with encrypted backups held by the operator.</p>
+        not stored. Data is kept with Supabase in Mumbai, India, with encrypted backups held by the operator. The
+        app reaches Supabase through this domain, so its requests, including sign-in tokens, pass through our host,
+        Vercel, which forwards them and keeps ordinary request logs.</p>
 
       <h2>Who can see it</h2>
       <p>Your data is private to you. An expense you place in a household or group is visible to its members.

@@ -3,11 +3,11 @@
 Open limits and risks. Update as part of the change that touches them.
 
 ## Untested
-- Google sign-in against the real develop project, including the refusal of an address that is not on the list. Tests
-  use a stand-in server.
+- That an address not on the develop list is refused, on the real project. Tests use a stand-in server.
+- Sign-in through the forwarding address.
 - The privacy policy describes the design, not a working app. Check it against the app before release.
 - Invite links do not open the app until `assetlinks.json` exists.
-- `deploy-backend.yml`, `build-apk.yml` and `release.yml` have never run.
+- `release.yml` has never run.
 - The app has only been run on an emulator, not on a phone.
 
 ## Open decisions
@@ -18,6 +18,9 @@ Open limits and risks. Update as part of the change that touches them.
 - Whether the name Evenly is free to use.
 
 ## Limits
+- Requests reach Supabase from Vercel's addresses, so Supabase's per-address limits are shared by all users. Check
+  before a public release.
+- Vercel's free plan is for non-commercial use.
 - The access rules cover reading. Writes arrive as SQL functions with each feature, so the app cannot add data yet.
 - Some Android libraries and the target version (35) are behind current releases; update before the first production release.
 - The welcome tour from the mockup is not built.
@@ -30,6 +33,7 @@ Open limits and risks. Update as part of the change that touches them.
 ## Risks
 | Risk | Response |
 | --- | --- |
+| An internet provider redirects `supabase.co` | The app goes through our own domain (`docs/decisions/0006`) |
 | A bank changes its email format | Review list, versioned templates, reprocessing |
 | One purchase sends two emails | Reference and time-window matching; manual merge |
 | Public repository: anyone can read the code and download releases | Develop is allowlisted; make the repository private to close it |

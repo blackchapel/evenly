@@ -3,7 +3,7 @@
 Taken from the technical requirements. Planned design; see SYSTEM_STATE.md for what exists.
 
 ```
-Android app (Compose, Room) ──> Supabase Auth
+Android app (Compose, Room) ──> api.evenly… (Vercel, forwards only) ──> Supabase Auth
         │  ▲                    Postgres (row level security, SQL functions, Vault)
         │  └── FCM signal <──── Edge Functions <── pg_cron every minute
         └────> data API              │

@@ -25,11 +25,11 @@ Scope and phases: `docs/BUILD_PLAN.md`. What exists today: `docs/SYSTEM_STATE.md
 
 ## Fixed decisions (details in `docs/decisions/`)
 Kotlin + Jetpack Compose (min Android 8.0) with a Room cache; Supabase (Auth with Google, Postgres with row level security,
-Edge Functions, pg_cron); Firebase Cloud Messaging for a data-only push; static site on Vercel. No separate server.
+Edge Functions, pg_cron); Firebase Cloud Messaging for a data-only push; static site on Vercel, which also forwards the app's requests to Supabase. No server code of our own there.
 
 ## Read before changing code
 `docs/architecture.md`, `docs/security.md`, `docs/design.md`, and the folder's own `CLAUDE.md`.
 
 ## Folder map
-`android/` app · `supabase/` migrations, functions, tests · `web/` website · `shared/` test cases used by both app and server ·
+`android/` app · `supabase/` migrations, functions, tests · `web/` website · `gateway/` forwarding rules · `shared/` test cases used by both app and server ·
 `docs/` · `.github/` workflows and scripts.
